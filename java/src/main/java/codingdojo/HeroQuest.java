@@ -6,124 +6,85 @@ public class HeroQuest {
 
     public static StringBuilder output = new StringBuilder();
 
-    public static String playerToString(String playerName,
-                                        int playerHealth,
-                                        int playerStrength,
-                                        int playerMagic,
-                                        int playerCraftingSkill) {
+    public static String playerToString(Player player) {
         return String.format("%s's Attributes:\nHealth: %d\nStrength: %d\nMagic: %d\nCrafting Skill: %d\n", //
-                playerName, playerHealth, playerStrength, playerMagic, playerCraftingSkill);
+                player.name, player.health, player.strength, player.magic, player.craftingSkill);
     }
 
-    public static String enemyToString(String enemyName, int enemyPower, QuestData.Enemy enemy) {
-        return String.format("Enemy: %s\nPower: %d\n", enemyName, enemyPower);
+    public static String enemyToString(Enemy enemy) {
+        return String.format("Enemy: %s\nPower: %d\n", enemy.name, enemy.power);
     }
 
-    public static String itemToString(String itemName,
-                                      String itemKind,
-                                      int itemPower) {
-        return String.format("Item: %s\nKind: %s\nPower: %d\n", itemName, itemKind, itemPower);
+    public static String itemToString(Item item) {
+        return String.format("Item: %s\nKind: %s\nPower: %d\n", item.name, item.kind, item.power);
     }
 
-    public static int playerFallsDown(int playerStrength, int playerHealth) {
+    public static void playerFallsDown(Player player) {
         output.append("Player drops off a cliff.\n");
 
-        if (playerStrength < 5) {
-            playerHealth -= 10;
+        if (player.strength < 5) {
+            player.health -= 10;
             output.append("Player's strength is too small. Health decreases by 10.\n");
         }
-        return playerHealth;
     }
 
-    public static class ItemUsageResult {
-        public final String itemKind;
-        public final int itemPower;
-        public ItemUsageResult(String itemKind, int itemPower) {
-            this.itemKind = itemKind;
-            this.itemPower = itemPower;
+    public static void itemReduceByUsage(Item item) {
+        output.append(String.format("Using the item with kind '%s' and power %d\n", item.kind, item.power));
+
+        item.power /= 2;
+
+        if (item.power == 0) {
+            item.kind = "Junk";
         }
     }
 
-    public static ItemUsageResult itemReduceByUsage(String itemKind, int itemPower) {
-        output.append(String.format("Using the item with kind '%s' and power %d\n", itemKind, itemPower));
+    public static void itemApplyEffectToPlayer(Item item, Player player) {
+        output.append(String.format("Applying the effect of %s (%s):\n", item.name, item.kind));
 
-        itemPower /= 2;
-
-        if (itemPower == 0) {
-            itemKind = "Junk";
-        }
-        return new ItemUsageResult(itemKind, itemPower);
-    }
-
-    public static class ItemEffectResult {
-        public final int playerHealth;
-        public final int playerStrength;
-        public final int playerMagic;
-        public ItemEffectResult(int playerHealth, int playerStrength, int playerMagic) {
-            this.playerHealth = playerHealth;
-            this.playerStrength = playerStrength;
-            this.playerMagic = playerMagic;
-        }
-    }
-
-    public static ItemEffectResult itemApplyEffectToPlayer(String itemName,
-                                                           String itemKind,
-                                                           int itemPower,
-                                                           int playerHealth,
-                                                           int playerStrength,
-                                                           int playerMagic) {
-        output.append(String.format("Applying the effect of %s (%s):\n", itemName, itemKind));
-
-        if (Objects.equals(itemKind, "Health")) {
-            playerHealth += itemPower;
-        } else if (Objects.equals(itemKind, "Strength")) {
-            playerStrength += itemPower;
-        } else if (Objects.equals(itemKind, "Magic")) {
-            playerMagic += itemPower;
+        if (Objects.equals(item.kind, "Health")) {
+            player.health += item.power;
+        } else if (Objects.equals(item.kind, "Strength")) {
+            player.strength += item.power;
+        } else if (Objects.equals(item.kind, "Magic")) {
+            player.magic += item.power;
         } else {
             // ignore unknown item kind
         }
-        return new ItemEffectResult(playerHealth, playerStrength, playerMagic);
     }
 
-    public static int itemRepair(int playerCraftingSkill, int itemPower) {
+    public static void itemRepair(Player player, Item item) {
         output.append("Using the repair skill to fix the item:\n");
 
-        int repairAmount = -5 + ((playerCraftingSkill * 2) + 1);
+        int repairAmount = -5 + ((player.craftingSkill * 2) + 1);
 
-        itemPower += repairAmount;
+        item.power += repairAmount;
 
         output.append(String.format("Repaired the item by %d points. Item's Durability: %d\n", //
-                repairAmount, itemPower));
-        return itemPower;
+                repairAmount, item.power));
     }
 
-    public static int enemyAttackPlayer(String enemyName, int playerStrength, int playerHealth, QuestData.Enemy enemy) {
-        output.append(String.format("The enemy '%s' attacks!\n", enemyName));
+    public static void enemyAttackPlayer(Enemy enemy, Player player) {
+        output.append(String.format("The enemy '%s' attacks!\n", enemy.name));
         int damage = enemy.power;
 
-        if (playerStrength > enemy.power) {
+        if (player.strength > enemy.power) {
             damage = damage / 2;
             output.append("Player's strength allows them to reduce the damage!\n");
         }
 
-        playerHealth = playerHealth - damage;
-        output.append(String.format("Player takes %d damage. Health is now: %d\n", damage, playerHealth));
-
-        return playerHealth;
+        player.health = player.health - damage;
+        output.append(String.format("Player takes %d damage. Health is now: %d\n", damage, player.health));
     }
 
-    public static int playerChallengeEnemy(String enemyName, int playerStrength, int itemPower, int enemyPower) {
-        output.append(String.format("The player challenges %s!\n", enemyName));
-        int playerAttackPower = playerStrength + (itemPower > 0 ? itemPower / 2 : 0);
+    public static void playerChallengeEnemy(Player player, Item item, Enemy enemy) {
+        output.append(String.format("The player challenges %s!\n", enemy.name));
+        int playerAttackPower = player.strength + (item.power > 0 ? item.power / 2 : 0);
 
-        if (playerAttackPower > enemyPower) {
-            enemyPower = enemyPower - (playerAttackPower / 2);
-            output.append(String.format("The player defeats the enemy! Enemy power reduced to %d\n", enemyPower));
+        if (playerAttackPower > enemy.power) {
+            enemy.power = enemy.power - (playerAttackPower / 2);
+            output.append(String.format("The player defeats the enemy! Enemy power reduced to %d\n", enemy.power));
         } else {
             output.append("The enemy is too strong. The player retreats!\n");
         }
-
-        return enemyPower;
     }
 }

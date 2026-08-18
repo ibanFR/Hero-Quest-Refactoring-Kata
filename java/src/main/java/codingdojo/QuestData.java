@@ -1,21 +1,7 @@
 package codingdojo;
 
 public class QuestData {
-    public String playerName;
-    public int playerHealth;
-    public int playerStrength;
-    public int playerMagic;
-    public int playerCraftingSkill;
-    public String itemName;
-    public String itemKind;
-    public int itemPower;
-    public String enemyName;
-    public int enemyPower;
+    public Player player = new Player();
+    public Item item = new Item();
     public Enemy enemy = new Enemy();
-    
-    
-    static class Enemy {
-        public String name;
-        public int power;
-    }
 }

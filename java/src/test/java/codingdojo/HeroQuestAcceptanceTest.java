@@ -10,80 +10,63 @@ public class HeroQuestAcceptanceTest {
         HeroQuest.output.setLength(0);
 
         QuestData questData = new QuestData();
-        questData.playerName = "Conan";
-        questData.playerHealth = 100;
-        questData.playerStrength = 7;
-        questData.playerMagic = 15;
-        questData.playerCraftingSkill = 12;
-        questData.itemName = "Healing Potion";
-        questData.itemKind = "Health";
-        questData.itemPower = 20;
-        questData.enemyName = "Goblin Warlord";
-        questData.enemyPower = 12;
+        questData.player.name = "Conan";
+        questData.player.health = 100;
+        questData.player.strength = 7;
+        questData.player.magic = 15;
+        questData.player.craftingSkill = 12;
+        questData.item.name = "Healing Potion";
+        questData.item.kind = "Health";
+        questData.item.power = 20;
+        questData.enemy.name = "Goblin Warlord";
         questData.enemy.power = 12;
 
         HeroQuest.output.append("=== QUEST BEGINNING ===\n\n");
-        String result = HeroQuest.playerToString(questData.playerName, questData.playerHealth, questData.playerStrength,
-                questData.playerMagic, questData.playerCraftingSkill);
+        String result = HeroQuest.playerToString(questData.player);
         HeroQuest.output.append(result).append("\n");
 
-        result = HeroQuest.itemToString(questData.itemName, questData.itemKind, questData.itemPower);
+        result = HeroQuest.itemToString(questData.item);
         HeroQuest.output.append(result).append("\n");
 
         HeroQuest.output.append("--- Exploring the dungeon... ---\n\n");
-        questData.playerHealth = HeroQuest.playerFallsDown(questData.playerStrength, questData.playerHealth);
-        result = HeroQuest.playerToString(questData.playerName, questData.playerHealth, questData.playerStrength,
-                questData.playerMagic, questData.playerCraftingSkill);
+        HeroQuest.playerFallsDown(questData.player);
+        result = HeroQuest.playerToString(questData.player);
         HeroQuest.output.append(result).append("\n");
 
         HeroQuest.output.append("--- Using the healing item ---\n\n");
-        HeroQuest.ItemEffectResult effectResult = HeroQuest.itemApplyEffectToPlayer(
-                questData.itemName, questData.itemKind, questData.itemPower, questData.playerHealth,
-                questData.playerStrength, questData.playerMagic);
-        questData.playerHealth = effectResult.playerHealth;
-        questData.playerStrength = effectResult.playerStrength;
-        questData.playerMagic = effectResult.playerMagic;
+        HeroQuest.itemApplyEffectToPlayer(questData.item, questData.player);
 
-        result = HeroQuest.playerToString(questData.playerName, questData.playerHealth, questData.playerStrength,
-                questData.playerMagic, questData.playerCraftingSkill);
+        result = HeroQuest.playerToString(questData.player);
         HeroQuest.output.append(result).append("\n");
 
-        result = HeroQuest.itemToString(questData.itemName, questData.itemKind, questData.itemPower);
+        result = HeroQuest.itemToString(questData.item);
         HeroQuest.output.append(result).append("\n");
 
         HeroQuest.output.append("--- Item degradation from repeated use ---\n\n");
-        HeroQuest.ItemUsageResult usageResult = HeroQuest.itemReduceByUsage(questData.itemKind, questData.itemPower);
-        questData.itemKind = usageResult.itemKind;
-        questData.itemPower = usageResult.itemPower;
-        result = HeroQuest.itemToString(questData.itemName, questData.itemKind, questData.itemPower);
+        HeroQuest.itemReduceByUsage(questData.item);
+        result = HeroQuest.itemToString(questData.item);
         HeroQuest.output.append(result).append("\n");
 
-        usageResult = HeroQuest.itemReduceByUsage(questData.itemKind, questData.itemPower);
-        questData.itemKind = usageResult.itemKind;
-        questData.itemPower = usageResult.itemPower;
-        result = HeroQuest.itemToString(questData.itemName, questData.itemKind, questData.itemPower);
+        HeroQuest.itemReduceByUsage(questData.item);
+        result = HeroQuest.itemToString(questData.item);
         HeroQuest.output.append(result).append("\n");
 
         HeroQuest.output.append("--- Repairing the damaged item ---\n\n");
-        questData.itemPower = HeroQuest.itemRepair(questData.playerCraftingSkill, questData.itemPower);
-        result = HeroQuest.itemToString(questData.itemName, questData.itemKind, questData.itemPower);
+        HeroQuest.itemRepair(questData.player, questData.item);
+        result = HeroQuest.itemToString(questData.item);
         HeroQuest.output.append(result).append("\n");
 
         HeroQuest.output.append("=== ENEMY ENCOUNTER ===\n\n");
-        result = HeroQuest.enemyToString(questData.enemyName, questData.enemyPower, questData.enemy);
+        result = HeroQuest.enemyToString(questData.enemy);
         HeroQuest.output.append(result).append("\n");
 
-        questData.playerHealth = HeroQuest.enemyAttackPlayer(questData.enemyName,
-                                                             questData.playerStrength, questData.playerHealth,
-                                                             questData.enemy);
-        result = HeroQuest.playerToString(questData.playerName, questData.playerHealth, questData.playerStrength,
-                questData.playerMagic, questData.playerCraftingSkill);
+        HeroQuest.enemyAttackPlayer(questData.enemy, questData.player);
+        result = HeroQuest.playerToString(questData.player);
         HeroQuest.output.append(result).append("\n");
 
         HeroQuest.output.append("--- Player retaliates ---\n\n");
-        questData.enemyPower = HeroQuest.playerChallengeEnemy(questData.enemyName, questData.playerStrength,
-                questData.itemPower, questData.enemyPower);
-        result = HeroQuest.enemyToString(questData.enemyName, questData.enemyPower, questData.enemy);
+        HeroQuest.playerChallengeEnemy(questData.player, questData.item, questData.enemy);
+        result = HeroQuest.enemyToString(questData.enemy);
         HeroQuest.output.append(result).append("\n");
 
         Approvals.verify(HeroQuest.output.toString());

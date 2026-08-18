@@ -5,19 +5,17 @@ public class Main {
         HeroQuest.output = new StringBuilder();
 
         QuestData questData = new QuestData();
-        questData.playerName = "Conan";
-        questData.playerHealth = 100;
-        questData.playerStrength = 7;
-        questData.playerMagic = 15;
-        questData.playerCraftingSkill = 12;
-        questData.itemName = "Healing Potion";
-        questData.itemKind = "Health";
-        questData.itemPower = 20;
-        questData.enemyName = "Goblin Warlord";
-        questData.enemyPower = 12;
+        questData.player.name = "Conan";
+        questData.player.health = 100;
+        questData.player.strength = 7;
+        questData.player.magic = 15;
+        questData.player.craftingSkill = 12;
+        questData.item.name = "Healing Potion";
+        questData.item.kind = "Health";
+        questData.item.power = 20;
+        questData.enemy.name = "Goblin Warlord";
         questData.enemy.power = 12;
 
-        System.out.println(HeroQuest.playerToString(questData.playerName, questData.playerHealth, questData.playerStrength,
-                questData.playerMagic, questData.playerCraftingSkill));
+        System.out.println(HeroQuest.playerToString(questData.player));
     }
 }

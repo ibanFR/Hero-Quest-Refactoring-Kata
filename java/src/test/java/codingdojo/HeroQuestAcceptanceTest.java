@@ -73,7 +73,7 @@ public class HeroQuestAcceptanceTest {
         result = HeroQuest.enemyToString(questData.enemyName, questData.enemyPower, questData.enemy);
         HeroQuest.output.append(result).append("\n");
 
-        questData.playerHealth = HeroQuest.enemyAttackPlayer(questData.enemyName, questData.enemyPower,
+        questData.playerHealth = HeroQuest.enemyAttackPlayer(questData.enemyName,
                                                              questData.playerStrength, questData.playerHealth,
                                                              questData.enemy);
         result = HeroQuest.playerToString(questData.playerName, questData.playerHealth, questData.playerStrength,

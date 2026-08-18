@@ -98,11 +98,11 @@ public class HeroQuest {
         return itemPower;
     }
 
-    public static int enemyAttackPlayer(String enemyName, int enemyPower, int playerStrength, int playerHealth, QuestData.Enemy enemy) {
+    public static int enemyAttackPlayer(String enemyName, int playerStrength, int playerHealth, QuestData.Enemy enemy) {
         output.append(String.format("The enemy '%s' attacks!\n", enemyName));
-        int damage = enemyPower;
+        int damage = enemy.power;
 
-        if (playerStrength > enemyPower) {
+        if (playerStrength > enemy.power) {
             damage = damage / 2;
             output.append("Player's strength allows them to reduce the damage!\n");
         }

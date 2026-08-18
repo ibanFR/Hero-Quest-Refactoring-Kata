@@ -98,7 +98,7 @@ public class HeroQuest {
         return itemPower;
     }
 
-    public static int enemyAttackPlayer(String enemyName, int enemyPower, int playerStrength, int playerHealth) {
+    public static int enemyAttackPlayer(String enemyName, int enemyPower, int playerStrength, int playerHealth, QuestData.Enemy enemy) {
         output.append(String.format("The enemy '%s' attacks!\n", enemyName));
         int damage = enemyPower;
 

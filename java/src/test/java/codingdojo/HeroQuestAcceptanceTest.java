@@ -20,6 +20,7 @@ public class HeroQuestAcceptanceTest {
         questData.itemPower = 20;
         questData.enemyName = "Goblin Warlord";
         questData.enemyPower = 12;
+        questData.enemy.power = 12;
 
         HeroQuest.output.append("=== QUEST BEGINNING ===\n\n");
         String result = HeroQuest.playerToString(questData.playerName, questData.playerHealth, questData.playerStrength,

@@ -6,4 +6,12 @@ public class Player {
     public int strength;
     public int magic;
     public int craftingSkill;
+
+    public Player(String name, int health, int strength, int magic, int craftingSkill) {
+        this.name = name;
+        this.health = health;
+        this.strength = strength;
+        this.magic = magic;
+        this.craftingSkill = craftingSkill;
+    }
 }

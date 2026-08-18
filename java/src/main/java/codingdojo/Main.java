@@ -9,6 +9,6 @@ public class Main {
                 new Item("Healing Potion", "Health", 20),
                 new Enemy("Goblin Warlord", 12));
 
-        System.out.println(HeroQuest.playerToString(questData.player));
+        System.out.println(questData.player);
     }
 }

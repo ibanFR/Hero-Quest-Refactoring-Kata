@@ -15,7 +15,7 @@ public class HeroQuest {
                 playerName, playerHealth, playerStrength, playerMagic, playerCraftingSkill);
     }
 
-    public static String enemyToString(String enemyName, int enemyPower) {
+    public static String enemyToString(String enemyName, int enemyPower, QuestData.Enemy enemy) {
         return String.format("Enemy: %s\nPower: %d\n", enemyName, enemyPower);
     }
 

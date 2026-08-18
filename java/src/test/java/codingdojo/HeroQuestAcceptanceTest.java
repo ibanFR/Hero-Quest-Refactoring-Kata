@@ -70,7 +70,7 @@ public class HeroQuestAcceptanceTest {
         HeroQuest.output.append(result).append("\n");
 
         HeroQuest.output.append("=== ENEMY ENCOUNTER ===\n\n");
-        result = HeroQuest.enemyToString(questData.enemyName, questData.enemyPower);
+        result = HeroQuest.enemyToString(questData.enemyName, questData.enemyPower, questData.enemy);
         HeroQuest.output.append(result).append("\n");
 
         questData.playerHealth = HeroQuest.enemyAttackPlayer(questData.enemyName, questData.enemyPower,
@@ -82,7 +82,7 @@ public class HeroQuestAcceptanceTest {
         HeroQuest.output.append("--- Player retaliates ---\n\n");
         questData.enemyPower = HeroQuest.playerChallengeEnemy(questData.enemyName, questData.playerStrength,
                 questData.itemPower, questData.enemyPower);
-        result = HeroQuest.enemyToString(questData.enemyName, questData.enemyPower);
+        result = HeroQuest.enemyToString(questData.enemyName, questData.enemyPower, questData.enemy);
         HeroQuest.output.append(result).append("\n");
 
         Approvals.verify(HeroQuest.output.toString());

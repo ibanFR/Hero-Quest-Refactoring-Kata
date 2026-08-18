@@ -6,7 +6,11 @@ public class HeroQuest {
 
     public static StringBuilder output = new StringBuilder();
 
-    public static String playerToString(String playerName, int playerHealth, int playerStrength, int playerMagic, int playerCraftingSkill) {
+    public static String playerToString(String playerName,
+                                        int playerHealth,
+                                        int playerStrength,
+                                        int playerMagic,
+                                        int playerCraftingSkill) {
         return String.format("%s's Attributes:\nHealth: %d\nStrength: %d\nMagic: %d\nCrafting Skill: %d\n", //
                 playerName, playerHealth, playerStrength, playerMagic, playerCraftingSkill);
     }
@@ -15,7 +19,9 @@ public class HeroQuest {
         return String.format("Enemy: %s\nPower: %d\n", enemyName, enemyPower);
     }
 
-    public static String itemToString(String itemName, String itemKind, int itemPower) {
+    public static String itemToString(String itemName,
+                                      String itemKind,
+                                      int itemPower) {
         return String.format("Item: %s\nKind: %s\nPower: %d\n", itemName, itemKind, itemPower);
     }
 
@@ -60,7 +66,12 @@ public class HeroQuest {
         }
     }
 
-    public static ItemEffectResult itemApplyEffectToPlayer(String itemName, String itemKind, int itemPower, int playerHealth, int playerStrength, int playerMagic) {
+    public static ItemEffectResult itemApplyEffectToPlayer(String itemName,
+                                                           String itemKind,
+                                                           int itemPower,
+                                                           int playerHealth,
+                                                           int playerStrength,
+                                                           int playerMagic) {
         output.append(String.format("Applying the effect of %s (%s):\n", itemName, itemKind));
 
         if (Objects.equals(itemKind, "Health")) {

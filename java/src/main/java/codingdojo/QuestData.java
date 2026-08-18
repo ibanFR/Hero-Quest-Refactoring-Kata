@@ -11,4 +11,11 @@ public class QuestData {
     public int itemPower;
     public String enemyName;
     public int enemyPower;
+    public Enemy enemy = new Enemy();
+    
+    
+    static class Enemy {
+        public String name;
+        public int power;
+    }
 }
